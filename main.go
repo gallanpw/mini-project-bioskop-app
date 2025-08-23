@@ -68,7 +68,12 @@ func main() {
 	router.DELETE("/bioskop/:id", deleteBioskop)
 
 	// Jalankan server
-	router.Run(":8080")
+	// router.Run(":8080")
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	router.Run(":" + port)
 }
 
 // postBioskop adalah handler untuk endpoint POST /bioskop
