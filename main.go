@@ -40,10 +40,10 @@ func main() {
 	dbUser := os.Getenv("PGUSER")
 	dbPassword := os.Getenv("PGPASSWORD")
 	dbName := os.Getenv("PGDATABASE")
-	dbSSLMode := os.Getenv("DB_SSLMODE")
+	// dbSSLMode := os.Getenv("DB_SSLMODE")
 
 	// Bentuk string koneksi
-	connStr := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=%s", dbHost, dbPort, dbUser, dbPassword, dbName, dbSSLMode)
+	connStr := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=%s", dbHost, dbPort, dbUser, dbPassword, dbName)
 
 	// Koneksi ke database PostgreSQL
 	db, err = sql.Open("postgres", connStr)
