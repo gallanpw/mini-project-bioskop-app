@@ -73,10 +73,10 @@ func main() {
 	router.DELETE("/bioskop/:id", deleteBioskop)
 
 	// Jalankan server
-	// router.Run(":8080")
+	// router.Run(":3000")
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "8080"
+		port = "3000"
 	}
 	router.Run(":" + port)
 }
