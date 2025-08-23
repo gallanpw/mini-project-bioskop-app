@@ -76,7 +76,7 @@ func main() {
 	// router.Run(":3000")
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "3000"
+		port = "8080"
 	}
 	router.Run(":" + port)
 }
