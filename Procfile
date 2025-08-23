@@ -1,2 +1,2 @@
-build: go build -o main
-web: go run main.go
+build: go build -o out
+web: ./out
