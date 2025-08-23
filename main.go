@@ -44,18 +44,21 @@ func main() {
 
 	// Bentuk string koneksi
 	connStr := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s", dbHost, dbPort, dbUser, dbPassword, dbName)
+	fmt.Println("Attempting to connect with:", connStr)
 
 	// Koneksi ke database PostgreSQL
 	db, err = sql.Open("postgres", connStr)
 	if err != nil {
-		panic(err)
+		// panic(err)
+		log.Fatal("Failed to open database connection:", err)
 	}
 	defer db.Close()
 
 	// Cek koneksi
 	err = db.Ping()
 	if err != nil {
-		panic(err)
+		// panic(err)
+		log.Fatal("Failed to ping database:", err)
 	}
 	fmt.Println("Koneksi ke database berhasil!")
 
