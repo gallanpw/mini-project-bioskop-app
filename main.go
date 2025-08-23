@@ -31,7 +31,8 @@ func main() {
 	// Memuat variabel lingkungan dari file .env
 	err := godotenv.Load()
 	if err != nil {
-		log.Fatal("Error loading .env file")
+		// log.Fatal("Error loading .env file")
+		log.Println("Error loading .env file. Assuming environment variables are set in Railway.")
 	}
 
 	// Ambil variabel dari .env
@@ -49,16 +50,16 @@ func main() {
 	// Koneksi ke database PostgreSQL
 	db, err = sql.Open("postgres", connStr)
 	if err != nil {
-		// panic(err)
-		log.Fatal("Failed to open database connection:", err)
+		panic(err)
+		// log.Fatal("Failed to open database connection:", err)
 	}
 	defer db.Close()
 
 	// Cek koneksi
 	err = db.Ping()
 	if err != nil {
-		// panic(err)
-		log.Fatal("Failed to ping database:", err)
+		panic(err)
+		// log.Fatal("Failed to ping database:", err)
 	}
 	fmt.Println("Koneksi ke database berhasil!")
 
