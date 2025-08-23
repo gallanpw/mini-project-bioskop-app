@@ -11,7 +11,7 @@ mini-project-bioskop-app
 *.exe~
 
 # dotenv environment variable files
-# .env
+.env
 
 # ds_store files
 .DS_Store
