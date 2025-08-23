@@ -43,7 +43,7 @@ func main() {
 	// dbSSLMode := os.Getenv("DB_SSLMODE")
 
 	// Bentuk string koneksi
-	connStr := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=%s", dbHost, dbPort, dbUser, dbPassword, dbName)
+	connStr := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s", dbHost, dbPort, dbUser, dbPassword, dbName)
 
 	// Koneksi ke database PostgreSQL
 	db, err = sql.Open("postgres", connStr)
